@@ -246,6 +246,12 @@ impl ContractBounds {
         &self,
         transition: BatchedTransitionRef<'_>,
     ) -> BatchedTransitionBoundsCheck {
+        // Edited in place although consensus calls it (drive-abci's batch advanced-structure
+        // validation v1) as an output-identical refactor: a document transition maps to
+        // `DocumentType(name)` and a token transition to `Token(position)`, with the
+        // transition's contract id, exactly the values the previous per-transition arms read,
+        // and `check_scope` returns for each bounds kind what those arms returned. It reads
+        // no `PlatformVersion`.
         match transition {
             BatchedTransitionRef::Document(document) => self.check_scope(
                 document.data_contract_id(),

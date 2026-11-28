@@ -68,7 +68,7 @@ impl StateTransitionIdentitySigned for BatchTransitionV1 {
 
     fn purpose_requirement(&self) -> Vec<Purpose> {
         // Edited in place in a shipped generation (BatchTransitionV1, protocol versions 9 to
-        // 15) as an output-identical refactor: `action_type()` is `Transfer` exactly for
+        // 16) as an output-identical refactor: `action_type()` is `Transfer` exactly for
         // `TokenTransition::Transfer` and `Claim` exactly for `TokenTransition::Claim`, the two
         // transitions the previous `as_transition_token_transfer` / `as_transition_token_claim`
         // checks matched, and every other batch still gets AUTHENTICATION alone.
